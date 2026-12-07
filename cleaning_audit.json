@@ -1,0 +1,20 @@
+{
+  "rows_input": 5000,
+  "columns_input": 10,
+  "port_codes_zero_padded": 1167,
+  "invalid_dates_dropped": 0,
+  "dropped_redundant_columns": [
+    "point"
+  ],
+  "exact_duplicates_removed": 0,
+  "composite_key_duplicates_removed": 0,
+  "negative_values_nullified": 0,
+  "states_imputed": 18,
+  "coordinates_imputed": 18,
+  "values_imputed": 1,
+  "invalid_geocoordinates_flagged": 0,
+  "outliers_flagged": 627,
+  "rows_output": 5000,
+  "columns_output": 15,
+  "remaining_nulls": {}
+}

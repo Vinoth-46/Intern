@@ -1,0 +1,76 @@
+{
+  "row_count": 5000,
+  "column_count": 10,
+  "columns": [
+    "port_name",
+    "state",
+    "port_code",
+    "border",
+    "date",
+    "measure",
+    "value",
+    "latitude",
+    "longitude",
+    "point"
+  ],
+  "dtypes": {
+    "port_name": "object",
+    "state": "object",
+    "port_code": "int64",
+    "border": "object",
+    "date": "object",
+    "measure": "object",
+    "value": "float64",
+    "latitude": "float64",
+    "longitude": "float64",
+    "point": "object"
+  },
+  "null_counts": {
+    "port_name": 0,
+    "state": 18,
+    "port_code": 0,
+    "border": 0,
+    "date": 0,
+    "measure": 0,
+    "value": 1,
+    "latitude": 18,
+    "longitude": 18,
+    "point": 18
+  },
+  "null_percentages": {
+    "port_name": 0.0,
+    "state": 0.36,
+    "port_code": 0.0,
+    "border": 0.0,
+    "date": 0.0,
+    "measure": 0.0,
+    "value": 0.02,
+    "latitude": 0.36,
+    "longitude": 0.36,
+    "point": 0.36
+  },
+  "exact_duplicate_rows": 0,
+  "composite_key_duplicates": 0,
+  "short_port_codes_count": 1167,
+  "non_positive_values_count": 0,
+  "unique_ports": 110,
+  "unique_states": 14,
+  "date_range": {
+    "min": "2026-01-01T00:00:00.000",
+    "max": "2026-10-01T00:00:00.000"
+  },
+  "measure_distribution": {
+    "Personal Vehicle Passengers": 1058,
+    "Personal Vehicles": 1057,
+    "Trucks": 967,
+    "Pedestrians": 515,
+    "Buses": 453,
+    "Bus Passengers": 452,
+    "Trains": 292,
+    "Train Passengers": 206
+  },
+  "border_distribution": {
+    "US-Canada Border": 3666,
+    "US-Mexico Border": 1334
+  }
+}
