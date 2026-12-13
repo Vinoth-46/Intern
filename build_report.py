@@ -499,6 +499,75 @@ def load_dataset(filepath: Path | str) -> pd.DataFrame:
         "(border, measure). Crucially, is_value_imputed preserves full data lineage.",
     )
 
+    add_heading_2(doc, "Stage 4: Concrete Before/After Record Evidence")
+    add_body(
+        doc,
+        "Table 3 illustrates exact record-level transformations observed in bts_border_crossing_raw.csv versus "
+        "bts_border_crossing_cleaned.csv, demonstrating how each cleaning rule operates on real observations:",
+    )
+    add_styled_table(
+        doc,
+        ["Port & Key", "Raw Record State", "Cleaned Record State", "Lineage / Rule Applied"],
+        [
+            [
+                "Trout River, NY\n(2026-10-01 | Trains)",
+                "port_code = 715 (int64); date = '2026-10-01T00:00:00.000'; point = 'POINT (-74.308172 44.992058)'",
+                "port_code = '0715' (str); date = 2026-10-01; year=2026, month=10, quarter=4; transport_category = 'Freight'",
+                "Zero-padded 4-digit CBP code; ISO timestamp parsed; redundant WKT dropped.",
+            ],
+            [
+                "Chief Mountain Mt Poe\n(3315 | 2026-09-01 | Personal Vehicles)",
+                "state = NaN; latitude = NaN; longitude = NaN; value = 4535.0",
+                "state = 'Montana'; latitude = 48.999444; longitude = -113.660556; value = 4535 (Int64)",
+                "CBP lookup enriched 18 Montana records; transport_category = 'Passenger'.",
+            ],
+            [
+                "Eagle Pass, TX\n(2303 | 2026-05-01 | Train Passengers)",
+                "value = NaN (forced entire column to float64)",
+                "value = 45 (Int64); is_value_imputed = True",
+                "Imputed using median of Eagle Pass Train Passengers; flagged for auditability.",
+            ],
+        ],
+    )
+
+    add_heading_2(doc, "Stage 5: Outlier Handling Strategy & Quantitative IQR Fences")
+    add_body(
+        doc,
+        "In logistics networks, extreme values are frequently legitimate high-throughput hubs rather than sensor "
+        "errors. To separate true mega-ports from routine regional crossings without losing data, we compute "
+        "group-specific Tukey IQR upper fences (Q3 + 1.5 x IQR) stratified by (border, measure) and record a "
+        "boolean is_outlier flag instead of deleting rows:",
+    )
+    add_styled_table(
+        doc,
+        ["Corridor (Trucks)", "Q1", "Q3", "IQR Upper Fence", "Flagged Rows", "Top Flagged Example"],
+        [
+            [
+                "US-Canada Border",
+                "84.25",
+                "2,153.75",
+                "5,258.0",
+                "133",
+                "Detroit, MI — peaked at 131,014 trucks/month (24.9x fence)",
+            ],
+            [
+                "US-Mexico Border",
+                "2,473.0",
+                "31,946.0",
+                "76,155.5",
+                "18",
+                "Laredo, TX — peaked at 268,861 trucks/month (3.5x fence)",
+            ],
+        ],
+    )
+    add_body(
+        doc,
+        "Why Flagging Beats Deletion: Deleting those 151 truck records (133 US-Canada + 18 US-Mexico) would remove "
+        "Detroit, Laredo, Otay Mesa, and Buffalo Niagara Falls from the dataset—erasing over 55% of all U.S. border "
+        "truck volume. Retaining them with is_outlier = True allows downstream analysts to compute both total "
+        "network throughput and robust non-mega-port baselines.",
+    )
+
     add_code_block(
         doc,
         "Annotated Code Snippet 2: Domain-Aware Imputation & Outlier Flagging (cleaning_pipeline.py)",

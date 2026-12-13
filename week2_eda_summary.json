@@ -1,0 +1,393 @@
+{
+  "total_records": 5000,
+  "freight_records": 1259,
+  "truck_records": 967,
+  "train_records": 292,
+  "measure_stats": {
+    "Bus Passengers": {
+      "count": 452,
+      "sum": 2144818,
+      "mean": 4745.17,
+      "median": 295.5,
+      "std": 11716.02,
+      "min": 1,
+      "q25": 57.5,
+      "q75": 3713.75,
+      "max": 103261,
+      "skewness": 4.866
+    },
+    "Buses": {
+      "count": 453,
+      "sum": 96670,
+      "mean": 213.4,
+      "median": 12.0,
+      "std": 432.01,
+      "min": 1,
+      "q25": 3.0,
+      "q75": 248.0,
+      "max": 3013,
+      "skewness": 3.468
+    },
+    "Pedestrians": {
+      "count": 515,
+      "sum": 34342046,
+      "mean": 66683.58,
+      "median": 4509.0,
+      "std": 126386.26,
+      "min": 1,
+      "q25": 41.5,
+      "q75": 89259.0,
+      "max": 724205,
+      "skewness": 2.725
+    },
+    "Personal Vehicle Passengers": {
+      "count": 1058,
+      "sum": 139134489,
+      "mean": 131507.08,
+      "median": 12057.0,
+      "std": 292896.83,
+      "min": 27,
+      "q25": 1820.25,
+      "q75": 96093.0,
+      "max": 2203741,
+      "skewness": 3.894
+    },
+    "Personal Vehicles": {
+      "count": 1057,
+      "sum": 76239977,
+      "mean": 72128.64,
+      "median": 6593.0,
+      "std": 168103.19,
+      "min": 16,
+      "q25": 1018.0,
+      "q75": 49975.0,
+      "max": 1366635,
+      "skewness": 4.394
+    },
+    "Train Passengers": {
+      "count": 206,
+      "sum": 260240,
+      "mean": 1263.3,
+      "median": 88.5,
+      "std": 3902.42,
+      "min": 1,
+      "q25": 61.0,
+      "q75": 557.25,
+      "max": 29254,
+      "skewness": 5.246
+    },
+    "Trains": {
+      "count": 292,
+      "sum": 25575,
+      "mean": 87.59,
+      "median": 37.0,
+      "std": 96.74,
+      "min": 1,
+      "q25": 20.0,
+      "q75": 124.0,
+      "max": 354,
+      "skewness": 1.438
+    },
+    "Trucks": {
+      "count": 967,
+      "sum": 10558113,
+      "mean": 10918.42,
+      "median": 748.0,
+      "std": 31536.68,
+      "min": 1,
+      "q25": 144.5,
+      "q75": 5867.5,
+      "max": 268861,
+      "skewness": 5.5
+    }
+  },
+  "border_summary": {
+    "US-Canada Border | Freight": {
+      "records": 976,
+      "total_volume": 4301180,
+      "mean_volume": 4406.95,
+      "unique_ports": 79
+    },
+    "US-Canada Border | Passenger": {
+      "records": 2690,
+      "total_volume": 48049860,
+      "mean_volume": 17862.4,
+      "unique_ports": 83
+    },
+    "US-Mexico Border | Freight": {
+      "records": 283,
+      "total_volume": 6282508,
+      "mean_volume": 22199.67,
+      "unique_ports": 22
+    },
+    "US-Mexico Border | Passenger": {
+      "records": 1051,
+      "total_volume": 204168380,
+      "mean_volume": 194261.07,
+      "unique_ports": 28
+    }
+  },
+  "pareto_trucks": {
+    "total_truck_ports": 101,
+    "total_truck_volume": 10558113,
+    "top5_share_pct": 55.61,
+    "top10_share_pct": 75.29,
+    "ports_for_80pct": 13,
+    "top10_ports": [
+      {
+        "port_code": 2304,
+        "port_name": "Laredo",
+        "state": "Texas",
+        "border": "US-Mexico Border",
+        "value": 2541313,
+        "cum_pct": 24.07
+      },
+      {
+        "port_code": 3801,
+        "port_name": "Detroit",
+        "state": "Michigan",
+        "border": "US-Canada Border",
+        "value": 1126380,
+        "cum_pct": 34.74
+      },
+      {
+        "port_code": 2506,
+        "port_name": "Otay Mesa",
+        "state": "California",
+        "border": "US-Mexico Border",
+        "value": 831568,
+        "cum_pct": 42.61
+      },
+      {
+        "port_code": 901,
+        "port_name": "Buffalo Niagara Falls",
+        "state": "New York",
+        "border": "US-Canada Border",
+        "value": 721069,
+        "cum_pct": 49.44
+      },
+      {
+        "port_code": 3802,
+        "port_name": "Port Huron",
+        "state": "Michigan",
+        "border": "US-Canada Border",
+        "value": 651140,
+        "cum_pct": 55.61
+      },
+      {
+        "port_code": 2305,
+        "port_name": "Hidalgo",
+        "state": "Texas",
+        "border": "US-Mexico Border",
+        "value": 584009,
+        "cum_pct": 61.14
+      },
+      {
+        "port_code": 2401,
+        "port_name": "Ysleta",
+        "state": "Texas",
+        "border": "US-Mexico Border",
+        "value": 560454,
+        "cum_pct": 66.45
+      },
+      {
+        "port_code": 2507,
+        "port_name": "Calexico East",
+        "state": "California",
+        "border": "US-Mexico Border",
+        "value": 354846,
+        "cum_pct": 69.81
+      },
+      {
+        "port_code": 2604,
+        "port_name": "Nogales",
+        "state": "Arizona",
+        "border": "US-Mexico Border",
+        "value": 298458,
+        "cum_pct": 72.64
+      },
+      {
+        "port_code": 3004,
+        "port_name": "Blaine",
+        "state": "Washington",
+        "border": "US-Canada Border",
+        "value": 279981,
+        "cum_pct": 75.29
+      }
+    ]
+  },
+  "monthly_freight": {
+    "1": {
+      "Trains": 1982,
+      "Trucks": 814471
+    },
+    "2": {
+      "Trains": 2392,
+      "Trucks": 1006682
+    },
+    "3": {
+      "Trains": 2747,
+      "Trucks": 1135599
+    },
+    "4": {
+      "Trains": 2676,
+      "Trucks": 1086619
+    },
+    "5": {
+      "Trains": 2749,
+      "Trucks": 1077963
+    },
+    "6": {
+      "Trains": 2554,
+      "Trucks": 1108596
+    },
+    "7": {
+      "Trains": 2578,
+      "Trucks": 1089895
+    },
+    "8": {
+      "Trains": 2622,
+      "Trucks": 1080710
+    },
+    "9": {
+      "Trains": 2608,
+      "Trucks": 1059497
+    },
+    "10": {
+      "Trains": 2667,
+      "Trucks": 1098081
+    }
+  },
+  "top_states_freight": {
+    "Texas": {
+      "records": 157,
+      "total_freight": 4524207,
+      "mean_monthly": 28816.6,
+      "median_monthly": 4760.0
+    },
+    "Michigan": {
+      "records": 58,
+      "total_freight": 1802852,
+      "mean_monthly": 31083.7,
+      "median_monthly": 1085.0
+    },
+    "California": {
+      "records": 49,
+      "total_freight": 1232846,
+      "mean_monthly": 25160.1,
+      "median_monthly": 5096.0
+    },
+    "New York": {
+      "records": 88,
+      "total_freight": 1130156,
+      "mean_monthly": 12842.7,
+      "median_monthly": 1593.5
+    },
+    "Washington": {
+      "records": 160,
+      "total_freight": 467077,
+      "mean_monthly": 2919.2,
+      "median_monthly": 192.0
+    },
+    "Arizona": {
+      "records": 59,
+      "total_freight": 362361,
+      "mean_monthly": 6141.7,
+      "median_monthly": 252.0
+    },
+    "North Dakota": {
+      "records": 196,
+      "total_freight": 319334,
+      "mean_monthly": 1629.3,
+      "median_monthly": 120.0
+    },
+    "Maine": {
+      "records": 146,
+      "total_freight": 198775,
+      "mean_monthly": 1361.5,
+      "median_monthly": 204.0
+    }
+  },
+  "modal_correlation": {
+    "Bus Passengers": {
+      "Bus Passengers": 1.0,
+      "Buses": 0.974,
+      "Pedestrians": 0.441,
+      "Personal Vehicle Passengers": 0.531,
+      "Personal Vehicles": 0.491,
+      "Train Passengers": 0.258,
+      "Trains": 0.565,
+      "Trucks": 0.792
+    },
+    "Buses": {
+      "Bus Passengers": 0.974,
+      "Buses": 1.0,
+      "Pedestrians": 0.525,
+      "Personal Vehicle Passengers": 0.65,
+      "Personal Vehicles": 0.612,
+      "Train Passengers": 0.312,
+      "Trains": 0.546,
+      "Trucks": 0.765
+    },
+    "Pedestrians": {
+      "Bus Passengers": 0.441,
+      "Buses": 0.525,
+      "Pedestrians": 1.0,
+      "Personal Vehicle Passengers": 0.906,
+      "Personal Vehicles": 0.921,
+      "Train Passengers": -0.039,
+      "Trains": 0.196,
+      "Trucks": 0.335
+    },
+    "Personal Vehicle Passengers": {
+      "Bus Passengers": 0.531,
+      "Buses": 0.65,
+      "Pedestrians": 0.906,
+      "Personal Vehicle Passengers": 1.0,
+      "Personal Vehicles": 0.995,
+      "Train Passengers": 0.02,
+      "Trains": 0.306,
+      "Trucks": 0.46
+    },
+    "Personal Vehicles": {
+      "Bus Passengers": 0.491,
+      "Buses": 0.612,
+      "Pedestrians": 0.921,
+      "Personal Vehicle Passengers": 0.995,
+      "Personal Vehicles": 1.0,
+      "Train Passengers": 0.01,
+      "Trains": 0.265,
+      "Trucks": 0.412
+    },
+    "Train Passengers": {
+      "Bus Passengers": 0.258,
+      "Buses": 0.312,
+      "Pedestrians": -0.039,
+      "Personal Vehicle Passengers": 0.02,
+      "Personal Vehicles": 0.01,
+      "Train Passengers": 1.0,
+      "Trains": 0.084,
+      "Trucks": 0.02
+    },
+    "Trains": {
+      "Bus Passengers": 0.565,
+      "Buses": 0.546,
+      "Pedestrians": 0.196,
+      "Personal Vehicle Passengers": 0.306,
+      "Personal Vehicles": 0.265,
+      "Train Passengers": 0.084,
+      "Trains": 1.0,
+      "Trucks": 0.605
+    },
+    "Trucks": {
+      "Bus Passengers": 0.792,
+      "Buses": 0.765,
+      "Pedestrians": 0.335,
+      "Personal Vehicle Passengers": 0.46,
+      "Personal Vehicles": 0.412,
+      "Train Passengers": 0.02,
+      "Trains": 0.605,
+      "Trucks": 1.0
+    }
+  }
+}

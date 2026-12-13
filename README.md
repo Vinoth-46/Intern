@@ -1,73 +1,55 @@
-# Logistics Data Collection & Cleaning (Week 1)
+# Logistics Data Engineering & Analytics Internship
 
-A beginner-friendly, end-to-end Python project that collects real U.S. border freight and crossing data, finds hidden data quality issues, cleans them automatically, and generates a full Word report with charts.
-
----
-
-## What This Project Does
-
-Raw logistics data from government portals and supply chain systems often contains missing locations, truncated IDs, duplicate entries, and extreme outliers. This project walks through four simple stages:
-
-1. **Collect & Preview (`ingest_preview.py`)** — Downloads 5,000 real border-crossing records from the U.S. Department of Transportation (BTS) public API, checks that all expected columns exist, and saves a health-check summary.
-2. **Clean & Validate (`cleaning_pipeline.py`)** — Fixes formatting issues, fills in missing state/GPS coordinates, imputes missing counts without losing track of which rows were estimated, and flags extreme mega-port volumes instead of deleting them.
-3. **Verify (`test_cleaning_pipeline.py`)** — Runs automated unit tests to make sure duplicates, missing values, and formatting rules behave as expected.
-4. **Visualize & Report (`generate_charts.py`, `build_report.py`)** — Creates clear before-and-after charts and compiles everything into a self-contained Word document (`Week1_Logistics_Data_Collection_and_Cleaning_Report.docx`).
+A beginner-friendly, multi-week Python project analyzing real U.S. border freight and crossing data from the **U.S. Department of Transportation — Bureau of Transportation Statistics (BTS)** (`5,000` records across `110` ports and `14` U.S. border states, Jan–Oct 2026).
 
 ---
 
-## Key Results (5,000 Real Records)
+## Week 1: Data Collection & Cleaning Strategies
 
-| Check | Before Cleaning | After Cleaning |
-| :--- | :--- | :--- |
-| **Missing Values** | 73 missing cells (18 states, 18 coordinates, 1 count) | **0 missing values** |
-| **Port Code Format** | 1,167 port codes missing leading zeros (e.g., `715`) | **0 truncated** (all standardized to 4 digits, e.g., `0715`) |
-| **Date Format** | Raw ISO text strings | Parsed dates + `year`, `month`, `quarter` columns |
-| **Traffic Type** | Mixed freight & passenger counts | Labeled as `Freight` (`1,259` rows) or `Passenger` (`3,741` rows) |
-| **Extreme Volumes** | Unmarked | `627` high-volume records flagged (`is_outlier = True`) and preserved |
+1. **Collect & Preview (`ingest_preview.py`)** — Downloads 5,000 real border-crossing records from `data.bts.gov`, checks expected columns, and exports a quality summary (`raw_profile.json`).
+2. **Clean & Validate (`cleaning_pipeline.py`)** — Standardizes `1,167` truncated port codes to 4 digits, fills `18` missing state/GPS rows (`3315` → Montana), imputes `1` missing count at Eagle Pass (`45`) with a lineage flag, and flags `627` high-volume outliers (`is_outlier`) instead of deleting major hubs.
+3. **Verify (`test_cleaning_pipeline.py`)** — Unit tests for deduplication, nulls, and formatting.
+4. **Report (`generate_charts.py`, `build_report.py`)** — Produces `Week1_Logistics_Data_Collection_and_Cleaning_Report.docx` with concrete before/after examples and IQR fence tables.
 
 ---
 
-## Files in This Repository
+## Week 2: Exploratory Data Analysis & Visualization
 
-| File | What It Is |
+1. **Statistical EDA (`week2_eda.py`)** — Computes skewness (`5.50` for Trucks), Pareto hub concentration (`13` of `101` ports handle `80%` of U.S. truck volume; Laredo alone handles `24.07%`), monthly seasonality (`+39.4%` surge from Jan to Mar), and modal correlations (`Trucks` vs. `Trains` `r = 0.605`).
+2. **Visualizations (`week2_visualizations.py`)** — Generates 6 Matplotlib & Seaborn charts in `charts_week2/` (Histogram/KDE, Boxplot + Stripplot, Pareto Chart, Seasonal Line Plot, Correlation Heatmap, and Log-Log Scatter Plot).
+3. **Verify (`test_week2_eda.py`)** — Unit tests verifying EDA totals, Pareto shares, and correlation matrix consistency.
+4. **Report (`build_week2_report.py`)** — Produces `Week2_Logistics_EDA_and_Visualization_Report.docx` with annotated code, chart interpretations, and logistics recommendations.
+
+---
+
+## Key Files
+
+| File | Description |
 | :--- | :--- |
-| `Week1_Logistics_Data_Collection_and_Cleaning_Report.docx` | Full Word report with methodology, annotated code, charts, and findings |
-| `ingest_preview.py` | Script to download/load the dataset and print a quality summary |
-| `cleaning_pipeline.py` | Reusable `LogisticsDataCleaner` class that cleans and audits the data |
-| `test_cleaning_pipeline.py` | Automated unit tests for edge cases (duplicates, nulls, formatting) |
-| `generate_charts.py` | Script that builds the 3 summary charts in `charts/` |
-| `build_report.py` | Script that generates the `.docx` report |
-| `bts_border_crossing_raw.csv` | Original raw dataset (5,000 rows from `data.bts.gov`) |
-| `bts_border_crossing_cleaned.csv` | Final cleaned, analysis-ready dataset (5,000 rows, 15 columns) |
-| `raw_profile.json` & `cleaning_audit.json` | Machine-readable before/after quality audit logs |
-| `charts/` | Folder containing the generated PNG charts |
+| `Week1_Logistics_Data_Collection_and_Cleaning_Report.docx` | Week 1 Word report (methodology, code, concrete examples, IQR outlier handling) |
+| `Week2_Logistics_EDA_and_Visualization_Report.docx` | Week 2 Word report (Pandas EDA, 6 Seaborn/Matplotlib charts, recommendations) |
+| `bts_border_crossing_raw.csv` & `bts_border_crossing_cleaned.csv` | Raw and cleaned datasets (`5,000` rows) |
+| `charts/` & `charts_week2/` | Generated PNG visualizations for Week 1 and Week 2 |
 
 ---
 
 ## How to Run It Yourself
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/Vinoth-46/Intern.git
-   cd Intern
-   ```
+```bash
+git clone https://github.com/Vinoth-46/Intern.git
+cd Intern
+pip install -r requirements.txt
 
-2. **Install the required Python packages**
-   ```bash
-   pip install -r requirements.txt
-   ```
+# Week 1
+python ingest_preview.py
+python cleaning_pipeline.py
+python -m unittest test_cleaning_pipeline.py -v
+python generate_charts.py
+python build_report.py
 
-3. **Run the pipeline step by step**
-   ```bash
-   python ingest_preview.py
-   python cleaning_pipeline.py
-   python -m unittest test_cleaning_pipeline.py -v
-   python generate_charts.py
-   python build_report.py
-   ```
-
----
-
-## Dataset Source
-
-- **U.S. Department of Transportation — Bureau of Transportation Statistics (BTS):** *Border Crossing Entry Data* (`https://data.bts.gov/resource/keg4-3bc2.csv`)
+# Week 2
+python week2_eda.py
+python week2_visualizations.py
+python -m unittest test_week2_eda.py -v
+python build_week2_report.py
+```
