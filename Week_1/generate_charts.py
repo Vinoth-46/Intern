@@ -4,7 +4,9 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import pandas as pd
 
-CHART_DIR = Path("charts")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
+CHART_DIR = BASE_DIR / "charts"
 CHART_DIR.mkdir(exist_ok=True)
 
 plt.rcParams.update(
@@ -20,8 +22,8 @@ plt.rcParams.update(
 
 
 def main() -> None:
-    raw_df = pd.read_csv("bts_border_crossing_raw.csv")
-    clean_df = pd.read_csv("bts_border_crossing_cleaned.csv")
+    raw_df = pd.read_csv(DATA_DIR / "bts_border_crossing_raw.csv")
+    clean_df = pd.read_csv(DATA_DIR / "bts_border_crossing_cleaned.csv")
 
     # 1. Missing Values Before vs After
     cols = ["state", "latitude", "longitude", "value", "point"]

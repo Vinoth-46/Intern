@@ -7,7 +7,7 @@ from week2_eda import compute_eda_summary, load_cleaned_data
 
 class TestWeek2EDA(unittest.TestCase):
     def test_eda_summary_consistency(self) -> None:
-        df = load_cleaned_data("bts_border_crossing_cleaned.csv")
+        df = load_cleaned_data()
         summary = compute_eda_summary(df)
 
         self.assertEqual(summary["total_records"], 5000)

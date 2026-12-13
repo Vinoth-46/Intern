@@ -10,7 +10,8 @@ from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import nsdecls, qn
 from docx.shared import Inches, Pt, RGBColor
 
-OUTPUT_DOC = Path("Week1_Logistics_Data_Collection_and_Cleaning_Report.docx")
+BASE_DIR = Path(__file__).resolve().parent
+OUTPUT_DOC = BASE_DIR / "Week1_Logistics_Data_Collection_and_Cleaning_Report.docx"
 
 NAVY = RGBColor(0x1B, 0x36, 0x5D)
 TEAL = RGBColor(0x1B, 0x7A, 0x6E)
@@ -629,19 +630,19 @@ df["is_outlier"] = (
 
     add_figure(
         doc,
-        "charts/missing_values_comparison.png",
+        str(BASE_DIR / "charts/missing_values_comparison.png"),
         "Figure 1: Missing value counts before and after running LogisticsDataCleaner. All 55 missing cells across retained columns were resolved.",
     )
 
     add_figure(
         doc,
-        "charts/top_freight_ports.png",
+        str(BASE_DIR / "charts/top_freight_ports.png"),
         "Figure 2: Top 8 U.S. border ports by total freight crossings (Trucks & Trains, Jan–Oct 2026). Laredo, TX leads with 2.54M crossings.",
     )
 
     add_figure(
         doc,
-        "charts/truck_outliers_by_border.png",
+        str(BASE_DIR / "charts/truck_outliers_by_border.png"),
         "Figure 3: Log-scale distribution of monthly truck crossings by border. High-volume hubs appear as upper-tail IQR points, confirming why flagging outperforms deletion.",
     )
 

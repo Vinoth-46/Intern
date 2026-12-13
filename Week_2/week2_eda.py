@@ -15,7 +15,11 @@ import numpy as np
 import pandas as pd
 
 
-def load_cleaned_data(path: str | Path = "bts_border_crossing_cleaned.csv") -> pd.DataFrame:
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
+
+
+def load_cleaned_data(path: str | Path = DATA_DIR / "bts_border_crossing_cleaned.csv") -> pd.DataFrame:
     """Load the Week 1 cleaned dataset and parse date column."""
     df = pd.read_csv(path)
     df["date"] = pd.to_datetime(df["date"])
@@ -125,7 +129,7 @@ def compute_eda_summary(df: pd.DataFrame) -> dict[str, Any]:
 def main() -> None:
     df = load_cleaned_data()
     summary = compute_eda_summary(df)
-    with open("week2_eda_summary.json", "w", encoding="utf-8") as f:
+    with open(BASE_DIR / "week2_eda_summary.json", "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
     print("=== WEEK 2 EDA SUMMARY ===")

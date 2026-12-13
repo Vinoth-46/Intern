@@ -19,6 +19,8 @@ import numpy as np
 import pandas as pd
 
 logger = logging.getLogger("logistics_cleaner")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
 
 # Authoritative CBP Port Code reference for ports with known missing metadata
 PORT_METADATA_LOOKUP: dict[str, dict[str, Any]] = {
@@ -219,9 +221,9 @@ class LogisticsDataCleaner:
 
 
 def run_pipeline(
-    input_path: str | Path = "bts_border_crossing_raw.csv",
-    output_path: str | Path = "bts_border_crossing_cleaned.csv",
-    audit_path: str | Path = "cleaning_audit.json",
+    input_path: str | Path = DATA_DIR / "bts_border_crossing_raw.csv",
+    output_path: str | Path = DATA_DIR / "bts_border_crossing_cleaned.csv",
+    audit_path: str | Path = BASE_DIR / "cleaning_audit.json",
 ) -> tuple[pd.DataFrame, dict[str, Any]]:
     """Load raw CSV, run LogisticsDataCleaner, and persist cleaned CSV + audit JSON."""
     raw_df = pd.read_csv(input_path)

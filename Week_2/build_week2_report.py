@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt
+
+BASE_DIR = Path(__file__).resolve().parent
+sys.path.insert(0, str(BASE_DIR.parent / "Week_1"))
 
 from build_report import (
     NAVY,
@@ -21,11 +25,11 @@ from build_report import (
     add_styled_table,
 )
 
-OUTPUT_DOC = Path("Week2_Logistics_EDA_and_Visualization_Report.docx")
+OUTPUT_DOC = BASE_DIR / "Week2_Logistics_EDA_and_Visualization_Report.docx"
 
 
 def build_week2_report() -> None:
-    with open("week2_eda_summary.json", encoding="utf-8") as f:
+    with open(BASE_DIR / "week2_eda_summary.json", encoding="utf-8") as f:
         eda = json.load(f)
 
     doc = Document()
@@ -199,7 +203,7 @@ corr_matrix = port_pivot.corr().round(3)
     add_heading_2(doc, "4.1 Distribution & Power-Law Skewness (Histogram + KDE)")
     add_figure(
         doc,
-        "charts_week2/01_truck_distribution_hist_kde.png",
+        str(BASE_DIR / "charts_week2/01_truck_distribution_hist_kde.png"),
         "Figure 1: Linear vs. Log10-transformed monthly truck crossings. The mean (10,918) is 14.6x higher than the median (748).",
     )
     add_body(
@@ -214,7 +218,7 @@ corr_matrix = port_pivot.corr().round(3)
     add_heading_2(doc, "4.2 State-Level Freight Spread (Boxplot + Stripplot)")
     add_figure(
         doc,
-        "charts_week2/02_state_freight_boxplot_strip.png",
+        str(BASE_DIR / "charts_week2/02_state_freight_boxplot_strip.png"),
         "Figure 2: Monthly truck crossing distribution across the Top 8 freight states, colored by border corridor.",
     )
     add_body(
@@ -229,7 +233,7 @@ corr_matrix = port_pivot.corr().round(3)
     add_heading_2(doc, "4.3 Hub Concentration & Single-Point-of-Failure Risk (Pareto Chart)")
     add_figure(
         doc,
-        "charts_week2/03_pareto_truck_concentration.png",
+        str(BASE_DIR / "charts_week2/03_pareto_truck_concentration.png"),
         "Figure 3: Pareto concentration of U.S. border truck traffic. Just 13 of 101 ports handle 80% of all crossings.",
     )
     add_body(
@@ -246,7 +250,7 @@ corr_matrix = port_pivot.corr().round(3)
     add_heading_2(doc, "4.4 Seasonal Freight Trends by Border Corridor (Line Plot)")
     add_figure(
         doc,
-        "charts_week2/04_monthly_freight_seasonality.png",
+        str(BASE_DIR / "charts_week2/04_monthly_freight_seasonality.png"),
         "Figure 4: Monthly Trucks and Trains crossings across US-Mexico and US-Canada borders (Jan–Oct 2026).",
     )
     add_body(
@@ -278,7 +282,7 @@ ax.set_yscale("log")
     )
     add_figure(
         doc,
-        "charts_week2/05_modal_correlation_heatmap.png",
+        str(BASE_DIR / "charts_week2/05_modal_correlation_heatmap.png"),
         "Figure 5: Correlation matrix of mean monthly port volumes across all eight BTS crossing measures.",
     )
     add_body(
@@ -293,7 +297,7 @@ ax.set_yscale("log")
     add_heading_2(doc, "4.6 Multi-Modal Congestion Profile (Log-Log Scatter Plot)")
     add_figure(
         doc,
-        "charts_week2/06_trucks_vs_trains_scatter.png",
+        str(BASE_DIR / "charts_week2/06_trucks_vs_trains_scatter.png"),
         "Figure 6: Mean monthly Trucks vs. Personal Vehicles (log-log scale), colored by border and sized by Train volume.",
     )
     add_body(

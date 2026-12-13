@@ -19,7 +19,9 @@ import numpy as np
 import pandas as pd
 import seaborn as sns
 
-OUT_DIR = Path("charts_week2")
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
+OUT_DIR = BASE_DIR / "charts_week2"
 OUT_DIR.mkdir(exist_ok=True)
 
 sns.set_theme(style="whitegrid", context="notebook")
@@ -257,7 +259,7 @@ def plot_trucks_vs_vehicles_scatter(df: pd.DataFrame) -> None:
 
 
 def main() -> None:
-    df = pd.read_csv("bts_border_crossing_cleaned.csv")
+    df = pd.read_csv(DATA_DIR / "bts_border_crossing_cleaned.csv")
     plot_distribution_hist_kde(df)
     plot_state_freight_boxplot(df)
     plot_pareto_concentration(df)

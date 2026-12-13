@@ -23,6 +23,8 @@ logging.basicConfig(
 )
 logger = logging.getLogger("logistics_ingest")
 
+BASE_DIR = Path(__file__).resolve().parent
+DATA_DIR = BASE_DIR.parent / "data"
 BTS_API_URL = "https://data.bts.gov/resource/keg4-3bc2.csv?%24limit=5000"
 EXPECTED_COLUMNS = {
     "port_name",
@@ -124,9 +126,9 @@ def preview_dataset(df: pd.DataFrame, profile: dict[str, Any], n: int = 5) -> No
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Ingest and preview BTS logistics dataset.")
-    parser.add_argument("--input", type=str, default="bts_border_crossing_raw.csv", help="Path to raw CSV.")
+    parser.add_argument("--input", type=str, default=str(DATA_DIR / "bts_border_crossing_raw.csv"), help="Path to raw CSV.")
     parser.add_argument("--fetch", action="store_true", help="Fetch fresh data from BTS API before preview.")
-    parser.add_argument("--profile-out", type=str, default="raw_profile.json", help="Output path for JSON profile.")
+    parser.add_argument("--profile-out", type=str, default=str(BASE_DIR / "raw_profile.json"), help="Output path for JSON profile.")
     args = parser.parse_args()
 
     input_path = Path(args.input)
