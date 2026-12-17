@@ -1,0 +1,102 @@
+{
+  "train_rows": 9058,
+  "test_rows": 1283,
+  "train_date_range": [
+    "2020-01-01",
+    "2025-12-01"
+  ],
+  "test_date_range": [
+    "2026-01-01",
+    "2026-10-01"
+  ],
+  "unique_ports_test": 100,
+  "best_model": "Residual Gradient Boosting (Delta)",
+  "model_metrics": {
+    "Persistence Baseline (lag_1)": {
+      "MAE": 474.18,
+      "RMSE": 1760.82,
+      "R2": 0.996,
+      "WAPE_pct": 5.64
+    },
+    "Ridge Regression": {
+      "MAE": 557.91,
+      "RMSE": 1809.06,
+      "R2": 0.9958,
+      "WAPE_pct": 6.64
+    },
+    "Decision Tree": {
+      "MAE": 672.35,
+      "RMSE": 2463.94,
+      "R2": 0.9922,
+      "WAPE_pct": 8.0
+    },
+    "Random Forest": {
+      "MAE": 554.41,
+      "RMSE": 2103.74,
+      "R2": 0.9943,
+      "WAPE_pct": 6.6
+    },
+    "Gradient Boosting": {
+      "MAE": 593.71,
+      "RMSE": 2262.0,
+      "R2": 0.9934,
+      "WAPE_pct": 7.07
+    },
+    "Residual Gradient Boosting (Delta)": {
+      "MAE": 482.74,
+      "RMSE": 1757.48,
+      "R2": 0.996,
+      "WAPE_pct": 5.75
+    }
+  },
+  "top_feature_importances_gb": [
+    {
+      "feature": "lag_1",
+      "importance": 0.6999
+    },
+    {
+      "feature": "rolling_3m_mean",
+      "importance": 0.116
+    },
+    {
+      "feature": "rolling_6m_mean",
+      "importance": 0.0603
+    },
+    {
+      "feature": "lag_2",
+      "importance": 0.0418
+    },
+    {
+      "feature": "lag_12",
+      "importance": 0.041
+    },
+    {
+      "feature": "lag_6",
+      "importance": 0.0193
+    },
+    {
+      "feature": "lag_3",
+      "importance": 0.0179
+    },
+    {
+      "feature": "year",
+      "importance": 0.0011
+    },
+    {
+      "feature": "mom_diff_lag1",
+      "importance": 0.0007
+    },
+    {
+      "feature": "rolling_3m_std",
+      "importance": 0.0006
+    },
+    {
+      "feature": "month_sin",
+      "importance": 0.0006
+    },
+    {
+      "feature": "month_cos",
+      "importance": 0.0005
+    }
+  ]
+}
