@@ -1,0 +1,421 @@
+{
+  "scenarios": [
+    {
+      "scenario": "Scenario A: Cost-Optimal Baseline",
+      "status": "Optimal",
+      "total_demand": 12000,
+      "total_monetary_cost": 33009150.0,
+      "cost_per_load": 2750.76,
+      "cost_breakdown": {
+        "fixed_rdc": 11100000.0,
+        "port_handling": 2444500.0,
+        "inbound_linehaul": 9928625.0,
+        "outbound_distribution": 9536025.0
+      },
+      "avg_transit_hours": 14.76,
+      "active_rdcs": [
+        "Dallas, TX",
+        "Los Angeles, CA",
+        "Chicago, IL"
+      ],
+      "port_flows": {
+        "Laredo, TX": 4600.0,
+        "El Paso, TX": 100.0,
+        "Otay Mesa, CA": 2800.0,
+        "Detroit, MI": 3200.0,
+        "Buffalo Niagara Falls, NY": 1300.0
+      },
+      "rdc_flows": {
+        "Dallas, TX": 4600.0,
+        "Los Angeles, CA": 2900.0,
+        "Chicago, IL": 4500.0,
+        "Atlanta, GA": 0.0,
+        "Newark, NJ": 0.0
+      },
+      "inbound_matrix": [
+        [
+          4600.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2800.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3200.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1300.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "outbound_matrix": [
+        [
+          1700.0,
+          1500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1400.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1000.0,
+          1900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1800.0,
+          1100.0,
+          0.0,
+          1600.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "scenario": "Scenario B: Laredo 40% Disruption",
+      "status": "Optimal",
+      "total_demand": 12000,
+      "total_monetary_cost": 33629350.0,
+      "cost_per_load": 2802.45,
+      "cost_breakdown": {
+        "fixed_rdc": 11100000.0,
+        "port_handling": 2692000.0,
+        "inbound_linehaul": 10492125.0,
+        "outbound_distribution": 9345225.0
+      },
+      "avg_transit_hours": 15.01,
+      "active_rdcs": [
+        "Dallas, TX",
+        "Los Angeles, CA",
+        "Chicago, IL"
+      ],
+      "port_flows": {
+        "Laredo, TX": 3000.0,
+        "El Paso, TX": 800.0,
+        "Otay Mesa, CA": 2800.0,
+        "Detroit, MI": 3200.0,
+        "Buffalo Niagara Falls, NY": 2200.0
+      },
+      "rdc_flows": {
+        "Dallas, TX": 3700.0,
+        "Los Angeles, CA": 2900.0,
+        "Chicago, IL": 5400.0,
+        "Atlanta, GA": 0.0,
+        "Newark, NJ": 0.0
+      },
+      "inbound_matrix": [
+        [
+          3000.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          700.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2800.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3200.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          2200.0,
+          0.0,
+          -0.0
+        ]
+      ],
+      "outbound_matrix": [
+        [
+          1700.0,
+          1500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          500.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1000.0,
+          1900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1800.0,
+          1100.0,
+          900.0,
+          1600.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    {
+      "scenario": "Scenario C: Service-Level (Time-Weighted)",
+      "status": "Optimal",
+      "total_demand": 12000,
+      "total_monetary_cost": 33437550.0,
+      "cost_per_load": 2786.46,
+      "cost_breakdown": {
+        "fixed_rdc": 15400000.0,
+        "port_handling": 2455000.0,
+        "inbound_linehaul": 9374925.0,
+        "outbound_distribution": 6207625.0
+      },
+      "avg_transit_hours": 12.39,
+      "active_rdcs": [
+        "Dallas, TX",
+        "Los Angeles, CA",
+        "Chicago, IL",
+        "Newark, NJ"
+      ],
+      "port_flows": {
+        "Laredo, TX": 4300.0,
+        "El Paso, TX": 100.0,
+        "Otay Mesa, CA": 2800.0,
+        "Detroit, MI": 3200.0,
+        "Buffalo Niagara Falls, NY": 1600.0
+      },
+      "rdc_flows": {
+        "Dallas, TX": 4300.0,
+        "Los Angeles, CA": 2900.0,
+        "Chicago, IL": 3200.0,
+        "Atlanta, GA": 0.0,
+        "Newark, NJ": 1600.0
+      },
+      "inbound_matrix": [
+        [
+          4300.0,
+          0.0,
+          0.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          100.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          2800.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          3200.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1600.0
+        ]
+      ],
+      "outbound_matrix": [
+        [
+          1700.0,
+          1500.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1100.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1000.0,
+          1900.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1800.0,
+          1100.0,
+          300.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1600.0
+        ]
+      ]
+    }
+  ],
+  "demand_sensitivity": [
+    {
+      "demand_scale_pct": 80,
+      "total_demand": 9600,
+      "total_cost": 28095200.0,
+      "cost_per_load": 2926.58,
+      "avg_transit_hours": 14.33,
+      "active_rdc_count": 3
+    },
+    {
+      "demand_scale_pct": 90,
+      "total_demand": 10800,
+      "total_cost": 30470600.0,
+      "cost_per_load": 2821.35,
+      "avg_transit_hours": 14.51,
+      "active_rdc_count": 3
+    },
+    {
+      "demand_scale_pct": 100,
+      "total_demand": 12000,
+      "total_cost": 33009150.0,
+      "cost_per_load": 2750.76,
+      "avg_transit_hours": 14.76,
+      "active_rdc_count": 3
+    },
+    {
+      "demand_scale_pct": 110,
+      "total_demand": 13200,
+      "total_cost": 35861765.0,
+      "cost_per_load": 2716.8,
+      "avg_transit_hours": 15.15,
+      "active_rdc_count": 3
+    },
+    {
+      "demand_scale_pct": 120,
+      "total_demand": 14400,
+      "total_cost": 38606220.0,
+      "cost_per_load": 2680.99,
+      "avg_transit_hours": 13.23,
+      "active_rdc_count": 4
+    },
+    {
+      "demand_scale_pct": 125,
+      "total_demand": 15000,
+      "total_cost": 40436706.25,
+      "cost_per_load": 2695.78,
+      "avg_transit_hours": 13.68,
+      "active_rdc_count": 4
+    }
+  ]
+}

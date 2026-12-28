@@ -277,8 +277,34 @@ hgb_preds = np.clip(test_df["lag_1"].to_numpy() + hgb_pipe.predict(X_test), 0, N
         "and annual seasonality (lag_12 = 0.041) drive nearly 96% of predictive power.",
     )
 
+    add_heading_2(doc, "4.4 Performance Across Port Size Tiers & Transport Modes")
+    add_body(
+        doc,
+        "Evaluating aggregate accuracy alone can mask disparities between high-volume commercial corridors and small "
+        "rural crossings. Table 5 disaggregates the winning Residual Gradient Boosting model across three port-size "
+        "tiers and both freight modes (Trucks vs. Trains) on the 2026 holdout set:",
+    )
+    add_styled_table(
+        doc,
+        ["Segment (2026 Holdout)", "Records (n)", "MAE", "RMSE", "R²", "WAPE (%)"],
+        [
+            ["Mega-Hub (>50k / mo)", "70", "4,825.79", "6,842.26", "0.9891", "4.77%"],
+            ["Mid-Tier (5k–50k / mo)", "193", "1,077.50", "1,839.21", "0.9626", "6.80%"],
+            ["Small (<5k / mo)", "1,020", "72.15", "179.43", "0.9706", "11.56%"],
+            ["Trucks (All Ports)", "984", "623.12", "2,006.76", "0.9959", "5.70%"],
+            ["Trains (All Ports)", "299", "20.74", "26.61", "0.9241", "23.73%"],
+        ],
+    )
+    add_body(
+        doc,
+        "Key Segment Insights: Relative accuracy is strongest at Mega-Hubs (4.77% WAPE) because steady industrial "
+        "supply chains smooth out daily noise. Small ports show low absolute error (72.15 MAE) but higher relative "
+        "error (11.56% WAPE) due to small denominators. Similarly, Trains exhibit higher WAPE (23.73%) than Trucks "
+        "(5.70%) because cross-border rail moves in discrete, scheduled trainloads rather than continuous highway flows.",
+    )
+
     # ---- SECTION 5 ----
-    add_heading_1(doc, "5. Modeling Challenges, Insights & Operational Takeaways")
+    add_heading_1(doc, "5. Modeling Challenges, Limitations & Future Improvements")
     add_bullet(
         doc,
         "Challenge 1 — Power-Law Scale Bias in Raw-Target ML: ",
@@ -294,9 +320,23 @@ hgb_preds = np.clip(test_df["lag_1"].to_numpy() + hgb_pipe.predict(X_test), 0, N
     )
     add_bullet(
         doc,
-        "Operational Recommendation: ",
-        "Deploy the Residual Gradient Boosting model on a rolling monthly cadence to generate 30-day drayage and "
-        "customs-staffing forecasts for the Top 13 Pareto hubs, using WAPE (<6%) as the ongoing production SLA.",
+        "Limitation 1 — Univariate Endogenous History Only: ",
+        "The current feature set relies solely on historical crossing counts and calendar encodings. It does not "
+        "incorporate exogenous macro indicators (U.S.–Mexico/Canada manufacturing PMI, diesel prices, tariff changes, "
+        "or scheduled bridge maintenance) that drive sudden regime shifts.",
+    )
+    add_bullet(
+        doc,
+        "Limitation 2 — Single-Step (1-Month) Horizon & Point Estimates: ",
+        "Models predict 1 month ahead as a point estimate rather than producing multi-horizon (3–6 month) recursive "
+        "forecasts with quantile prediction intervals (P10/P50/P90) needed for safety-stock sizing.",
+    )
+    add_bullet(
+        doc,
+        "Future Improvements & Operational Next Steps: ",
+        "Deploy Residual Gradient Boosting on a monthly cadence for the Top 13 Pareto hubs (WAPE < 6%), add quantile "
+        "loss (P90 upper bounds) for peak staffing, and test specialized count/intermittent-demand models (e.g., "
+        "Poisson/Tweedie objectives) for low-volume rail crossings.",
     )
 
     doc.save(OUTPUT_DOC)
