@@ -1,0 +1,433 @@
+{
+  "stage1_cleaning": {
+    "raw_rows": 11915,
+    "cleaned_rows": 11915,
+    "port_codes_zero_padded": 2992,
+    "missing_states_found": 0,
+    "missing_values_dropped": 0,
+    "duplicates_removed": 0,
+    "date_range": [
+      "2019-01-01",
+      "2026-10-01"
+    ]
+  },
+  "stage2_eda": {
+    "unique_truck_ports_2026": 100,
+    "laredo_share_pct": 23.63,
+    "top5_share_pct": 55.26,
+    "ports_for_80pct": 13,
+    "truck_skewness_2026": 5.51,
+    "jan_2026_trucks": 1010820,
+    "mar_2026_trucks": 1135599,
+    "q1_surge_pct": 12.34
+  },
+  "stage3_forecasting": {
+    "train_rows": 9058,
+    "test_rows": 1283,
+    "MAE": 482.74,
+    "RMSE": 1757.48,
+    "R2": 0.996,
+    "WAPE_pct": 5.75,
+    "p90_empirical_coverage_pct": 91.5,
+    "hub_monthly_forecasts": {
+      "Buffalo Niagara Falls": {
+        "value": 72107.0,
+        "pred_p50": 72141.0,
+        "pred_p90": 75415.0
+      },
+      "Detroit": {
+        "value": 112638.0,
+        "pred_p50": 105597.0,
+        "pred_p90": 113302.0
+      },
+      "El Paso": {
+        "value": 14851.0,
+        "pred_p50": 14653.0,
+        "pred_p90": 16288.0
+      },
+      "Laredo": {
+        "value": 254131.0,
+        "pred_p50": 250345.0,
+        "pred_p90": 264236.0
+      },
+      "Otay Mesa": {
+        "value": 83157.0,
+        "pred_p50": 84708.0,
+        "pred_p90": 87459.0
+      }
+    }
+  },
+  "stage4_optimization": {
+    "p90_to_p50_surge_multiplier": 1.055,
+    "scenarios": [
+      {
+        "scenario": "Integrated P50 Forecast Plan",
+        "status": "Optimal",
+        "total_demand": 12000,
+        "total_monetary_cost": 33009150.0,
+        "cost_per_load": 2750.76,
+        "cost_breakdown": {
+          "fixed_rdc": 11100000.0,
+          "port_handling": 2444500.0,
+          "inbound_linehaul": 9928625.0,
+          "outbound_distribution": 9536025.0
+        },
+        "avg_transit_hours": 14.76,
+        "active_rdcs": [
+          "Dallas, TX",
+          "Los Angeles, CA",
+          "Chicago, IL"
+        ],
+        "port_flows": {
+          "Laredo, TX": 4600.0,
+          "El Paso, TX": 100.0,
+          "Otay Mesa, CA": 2800.0,
+          "Detroit, MI": 3200.0,
+          "Buffalo Niagara Falls, NY": 1300.0
+        },
+        "rdc_flows": {
+          "Dallas, TX": 4600.0,
+          "Los Angeles, CA": 2900.0,
+          "Chicago, IL": 4500.0,
+          "Atlanta, GA": 0.0,
+          "Newark, NJ": 0.0
+        },
+        "inbound_matrix": [
+          [
+            4600.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2800.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3200.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1300.0,
+            0.0,
+            0.0
+          ]
+        ],
+        "outbound_matrix": [
+          [
+            1700.0,
+            1500.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1400.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1000.0,
+            1900.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1800.0,
+            1100.0,
+            0.0,
+            1600.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "scenario": "Integrated P50 Service-Optimized",
+        "status": "Optimal",
+        "total_demand": 12000,
+        "total_monetary_cost": 33437550.0,
+        "cost_per_load": 2786.46,
+        "cost_breakdown": {
+          "fixed_rdc": 15400000.0,
+          "port_handling": 2455000.0,
+          "inbound_linehaul": 9374925.0,
+          "outbound_distribution": 6207625.0
+        },
+        "avg_transit_hours": 12.39,
+        "active_rdcs": [
+          "Dallas, TX",
+          "Los Angeles, CA",
+          "Chicago, IL",
+          "Newark, NJ"
+        ],
+        "port_flows": {
+          "Laredo, TX": 4300.0,
+          "El Paso, TX": 100.0,
+          "Otay Mesa, CA": 2800.0,
+          "Detroit, MI": 3200.0,
+          "Buffalo Niagara Falls, NY": 1600.0
+        },
+        "rdc_flows": {
+          "Dallas, TX": 4300.0,
+          "Los Angeles, CA": 2900.0,
+          "Chicago, IL": 3200.0,
+          "Atlanta, GA": 0.0,
+          "Newark, NJ": 1600.0
+        },
+        "inbound_matrix": [
+          [
+            4300.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            100.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2800.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3200.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1600.0
+          ]
+        ],
+        "outbound_matrix": [
+          [
+            1700.0,
+            1500.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1100.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1000.0,
+            1900.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1800.0,
+            1100.0,
+            300.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1600.0
+          ]
+        ]
+      },
+      {
+        "scenario": "Integrated P90 Peak + Congestion Guard",
+        "status": "Optimal",
+        "total_demand": 12659,
+        "total_monetary_cost": 34919025.5,
+        "cost_per_load": 2758.43,
+        "cost_breakdown": {
+          "fixed_rdc": 15400000.0,
+          "port_handling": 2608685.0,
+          "inbound_linehaul": 10229240.0,
+          "outbound_distribution": 6681100.5
+        },
+        "avg_transit_hours": 12.67,
+        "active_rdcs": [
+          "Dallas, TX",
+          "Los Angeles, CA",
+          "Chicago, IL",
+          "Newark, NJ"
+        ],
+        "port_flows": {
+          "Laredo, TX": 4000.0,
+          "El Paso, TX": 459.0,
+          "Otay Mesa, CA": 2800.0,
+          "Detroit, MI": 3200.0,
+          "Buffalo Niagara Falls, NY": 2200.0
+        },
+        "rdc_flows": {
+          "Dallas, TX": 4200.0,
+          "Los Angeles, CA": 3059.0,
+          "Chicago, IL": 3200.0,
+          "Atlanta, GA": 0.0,
+          "Newark, NJ": 2200.0
+        },
+        "inbound_matrix": [
+          [
+            4000.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            200.0,
+            259.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            2800.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            3200.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            2200.0
+          ]
+        ],
+        "outbound_matrix": [
+          [
+            1794.0,
+            1582.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            824.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1055.0,
+            2004.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            1899.0,
+            1160.0,
+            141.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            512.0,
+            1688.0
+          ]
+        ]
+      }
+    ]
+  }
+}
